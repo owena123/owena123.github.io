@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Owen Andrews</title>
+<meta name="claude:search" content="Personal portfolio for an electrical and computer engineering cadet. Poster-style dark page with a huge name behind a cut-out portrait, a scarlet block, engineering-drawing details, a pipeline timing diagram, project rows, skills table and experience log. Similar to a bold engineer's portfolio or resume site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Schibsted+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Plan: shop-drawing poster. Warm black, bone ink, one scarlet. Hard edges only: no glows, pills or rounded cards. Layout: name behind cutout, then ruled tables. */
+:root{
+  --bg:#0d0d0c; --bg2:#151513; --line:#2c2a27; --ink:#ece8df; --mute:#908c82; --red:#e5392a;
+  --display:'Big Shoulders Display','Arial Narrow',Impact,sans-serif;
+  --body:'Schibsted Grotesk','Helvetica Neue',Arial,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:.9;text-transform:uppercase}
+p{margin:0}
+a{color:inherit}
+::selection{background:var(--red);color:#fff}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
+section,footer{position:relative;z-index:1}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.lab{font:500 12px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.lab b{color:var(--red);font-weight:500}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<style>
+.bar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:52px;gap:16px}
+.bar .id{font:500 13px var(--mono);letter-spacing:.08em;text-decoration:none;text-transform:uppercase}
+.bar .id b{color:var(--red);font-weight:500}
+.bar nav{display:flex;gap:22px}
+.bar nav a{font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;color:var(--mute);padding:6px 0;border-bottom:1px solid transparent}
+.bar nav a:hover{color:var(--ink);border-color:var(--red)}
+@media(max-width:700px){.bar nav a:not(:last-child){display:none}.bar .id{font-size:11px;letter-spacing:.04em}}
+</style>
+<header class="bar"><div class="wrap">
+  <a class="id" href="#top">Owen Andrews<b> /</b> VMI Class of 2028</a>
+  <nav aria-label="Primary"><a href="#about">About</a><a href="#projects">Work</a><a href="#code">Code</a><a href="#skills">Skills</a><a href="#experience">Log</a><a href="#connect">Contact</a></nav>
+</div></header>
+
+<style>
+.hero{border-bottom:1px solid var(--line);padding-top:28px;overflow:hidden}
+.stage{container-type:inline-size;display:grid;grid-template-columns:minmax(0,1fr);position:relative}
+.stage>*{grid-area:1/1}
+.name{align-self:start;font-weight:900;font-size:15cqw;line-height:.8;letter-spacing:-.015em;z-index:1;margin-top:1cqw;position:relative}
+.name span{display:block}
+.name .o{color:transparent;-webkit-text-stroke:2px var(--ink)}
+.block{justify-self:end;align-self:end;width:38cqw;height:84%;background:var(--red);z-index:0;margin-right:3cqw}
+.imgbox{display:contents}
+.block,.cut{grid-area:1/1}
+.cut{justify-self:end;align-self:end;width:48cqw;height:auto;z-index:2;display:block;margin-right:-1cqw}
+.info{align-self:start;justify-self:start;max-width:min(34cqw,430px);z-index:3;margin-top:25cqw;padding-bottom:3.5cqw}
+.info .tag{font:800 clamp(22px,2.6cqw,32px)/1 var(--display);text-transform:uppercase;letter-spacing:.005em}
+.info .tag em{font-style:normal;color:var(--red)}
+.info p{margin-top:14px;color:#c9c4ba;font-size:15px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;padding:13px 18px;border:1px solid var(--ink);transition:background .15s,color .15s,border-color .15s}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+.btn.pri:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.fig{position:absolute;right:0;top:2cqw;z-index:3;text-align:right;font:400 11px/1.5 var(--mono);color:var(--ink);letter-spacing:.08em;text-transform:uppercase;mix-blend-mode:normal}
+.fig span{display:block;color:var(--mute)}
+.ticks{position:absolute;inset:0;pointer-events:none;z-index:4}
+.ticks i{position:absolute;width:14px;height:14px;border:0 solid var(--mute)}
+.ticks i:nth-child(1){left:0;top:0;border-width:1px 0 0 1px}
+.ticks i:nth-child(2){right:0;top:0;border-width:1px 1px 0 0}
+.ticks i:nth-child(3){left:0;bottom:0;border-width:0 0 1px 1px}
+.ticks i:nth-child(4){right:0;bottom:0;border-width:0 1px 1px 0}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);margin-top:0}
+.stats>div{padding:18px 20px 20px;border-right:1px solid var(--line)}
+.stats>div:first-child{padding-left:0}
+.stats>div:last-child{border-right:0}
+.stats strong{display:block;font:800 clamp(28px,3vw,40px)/.9 var(--display);font-variant-numeric:tabular-nums}
+.stats .lab{margin-top:10px}
+@media(max-width:860px){
+  .stage{display:block}
+  .name{font-size:21cqw;margin-bottom:-1cqw}
+  .imgbox{position:relative;display:block;grid-area:auto}
+  .block{position:absolute;right:0;bottom:0;width:70%;height:86%;margin:0}
+  .cut{position:relative;width:88%;margin:0 0 0 auto}
+  .fig{display:none}
+  .info{max-width:none;padding:28px 0 32px;margin-top:0}
+  .info .tag{font-size:26px}
+  .stats>div{padding:14px 10px 16px}
+}
+</style>
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="stage">
+      <h1 class="name" aria-label="Owen Andrews"><span class="o">Owen</span><span>Andrews</span></h1>
+      <div class="imgbox">
+        <div class="block"></div>
+        <img class="cut" src="owen-cutout.webp" width="1000" height="969" alt="Owen Andrews in his VMI dress uniform">
+      </div>
+      <div class="fig">FIG. 01<span>O. Andrews, 2/C</span><span>VMI Corps of Cadets</span></div>
+      <div class="info">
+        <p class="tag">I like building things that run on <em>real hardware.</em></p>
+        <p>I'm a junior at VMI studying electrical and computer engineering. Mostly I do digital design and microcontrollers, plus some cyber stuff on the side. Always down to talk about internships.</p>
+        <div class="btns"><a class="btn pri" href="#projects">See the work</a><a class="btn" href="https://github.com/owena123" rel="noopener">GitHub</a><a class="btn" href="#connect">Contact</a></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div><strong>3.8</strong><div class="lab">Major GPA</div></div>
+      <div><strong>1st</strong><div class="lab">Author, IEEE CCWC 2026</div></div>
+      <div><strong>5</strong><div class="lab">Stage 32-bit RISC CPU</div></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.sec{padding:72px 0;border-bottom:1px solid var(--line)}
+.sechead{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;margin-bottom:40px;align-items:start}
+.sechead h2{font-weight:900;font-size:clamp(30px,4vw,56px);max-width:18ch}
+@media(max-width:860px){.sechead{grid-template-columns:minmax(0,1fr);gap:14px}.sec{padding:64px 0}}
+.about{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px}
+.about .big{font:500 clamp(18px,1.9vw,24px)/1.4 var(--body);max-width:30em;text-wrap:pretty}
+.about .big mark{background:none;color:var(--red)}
+.about .rest{margin-top:22px;color:#b6b1a7;max-width:60ch}
+dl.spec{margin:48px 0 0;border-top:1px solid var(--ink)}
+dl.spec div{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;padding:14px 0;border-bottom:1px solid var(--line)}
+dl.spec dt{font:500 12px/1.6 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+dl.spec dd{margin:0}
+@media(max-width:860px){.about,dl.spec div{grid-template-columns:minmax(0,1fr);gap:6px}dl.spec div{padding:12px 0}}
+</style>
+<section class="sec" id="about"><div class="wrap">
+  <div class="sechead"><span class="lab"><b>01</b> / About</span><h2>I like seeing how things work and how they break.</h2></div>
+  <div class="about">
+    <span></span>
+    <div>
+      <p class="big">I'm most into the low-level stuff. Building <mark>a CPU from the ALU up</mark>, writing interrupts for a microcontroller, and figuring out how connected devices get hacked.</p>
+      <p class="rest">I was a Cyber Captain on a DOD cyber team at VMI, I'm first author on an IEEE paper, and this summer I inspected electrical and fiber work on a 20-mile stretch of I-64. Next I want to do embedded and FPGA work.</p>
+    </div>
+  </div>
+  <dl class="spec">
+    <div><dt>School</dt><dd>Virginia Military Institute, B.S. Electrical &amp; Computer Engineering</dd></div>
+    <div><dt>Graduation</dt><dd>May 2028, minors in mathematics and physics</dd></div>
+    <div><dt>Standing</dt><dd>GPA 3.54, major GPA 3.8, Dean's List</dd></div>
+    <div><dt>Awards</dt><dd>Shealy 1970 ECE Merit Scholar Award, 2x Ramsey Jr. '48B Scholarship</dd></div>
+    <div><dt>Abroad</dt><dd>Italy, May to June 2026: History of Mathematics and Calculus III</dd></div>
+    <div><dt>Corps</dt><dd>Sergeant, Golf Company, VMI Corps of Cadets</dd></div>
+  </dl>
+</div></section>
+
+<style>
+.proj{border-top:1px solid var(--ink)}
+.proj:last-child{border-bottom:1px solid var(--ink)}
+.proj summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:200px minmax(0,1.1fr) minmax(0,1fr) 40px;gap:24px;padding:28px 0;align-items:start;transition:background .15s}
+.proj summary::-webkit-details-marker{display:none}
+.proj summary:hover h3{color:var(--red)}
+.proj .n{font:800 34px/.8 var(--display);color:var(--red)}
+.proj h3{font-weight:800;font-size:clamp(22px,2.4vw,32px);transition:color .15s}
+.proj .d{color:#b6b1a7;font-size:16px}
+.proj .pm{justify-self:end;font:500 26px/1 var(--mono);color:var(--ink)}
+.proj .pm::before{content:"+"}
+.proj[open] .pm::before{content:"\2212"}
+.proj .body{padding:0 0 36px 224px;display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+.proj ul{margin:0;padding-left:18px;color:#c9c4ba;display:grid;gap:8px;max-width:64ch}
+.chips{display:flex;flex-wrap:wrap;gap:6px 14px}
+.chips span{font:400 12px var(--mono);color:var(--mute);letter-spacing:.04em}
+.chips span::before{content:"/ ";color:var(--red)}
+.isa{display:flex;font:500 12px var(--mono);max-width:620px;border:1px solid var(--ink)}
+.isa div{padding:12px 10px;text-align:center;border-right:1px solid var(--ink)}
+.isa div:last-child{border:0}
+.isa small{display:block;color:var(--mute);font-size:10px;margin-top:2px}
+.isa .a{flex:8;background:var(--red);color:#fff}.isa .a small{color:#ffd9d4}.isa .b{flex:12}.isa .c{flex:12}
+.tw{overflow-x:auto;border:1px solid var(--line)}
+table.pipe{border-collapse:collapse;width:100%;min-width:640px;font:500 11px var(--mono);text-align:center}
+table.pipe th{color:var(--mute);font-weight:400;padding:8px 4px;border-bottom:1px solid var(--line)}
+table.pipe th:first-child,table.pipe td:first-child{text-align:left;padding-left:12px;width:84px;color:var(--mute)}
+table.pipe td{padding:8px 2px;border:1px solid var(--bg);height:34px}
+table.pipe td.s{background:var(--bg2);color:var(--ink);border-color:var(--bg)}
+table.pipe tr.t td.s{background:var(--red);color:#fff}
+.cap{font:400 11px var(--mono);color:var(--mute);letter-spacing:.06em;text-transform:uppercase}
+.hz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.hz div{padding:14px 16px 4px 0;font-size:15px;color:#c9c4ba}
+.hz b{display:block;font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin-bottom:4px}
+@media(max-width:860px){
+  .proj summary{grid-template-columns:minmax(0,1fr) 32px;gap:10px 16px}
+  .proj .n{grid-column:1/-1;font-size:28px}
+  .proj .d{grid-column:1/2}
+  .proj .pm{grid-column:2;grid-row:2}
+  .proj .body{padding:0 0 32px}
+  .hz{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+<section class="sec" id="projects"><div class="wrap">
+  <div class="sechead"><span class="lab"><b>02</b> / Selected work</span><h2>Stuff I've built.</h2></div>
+
+  <details class="proj" open>
+    <summary><span class="n">01</span><h3>Five-stage pipelined RISC CPU</h3><p class="d">My computer architecture project. A 32-bit RISC CPU in SystemVerilog with five pipeline stages. I built it from the ALU up and wrote the hazard unit that keeps the pipeline from breaking.</p><span class="pm" aria-hidden="true"></span></summary>
+    <div class="body">
+      <div class="chips"><span>SystemVerilog</span><span>EE 328 Computer Architecture</span><span>ISA design</span><span>Hazard unit</span><span>Timing analysis</span></div>
+      <div class="isa" role="img" aria-label="Instruction format: 8-bit opcode, register fields, 12-bit immediate"><div class="a">opcode<small>8 bits</small></div><div class="b">register fields<small>rs / rt / rd</small></div><div class="c">immediate<small>12 bits</small></div></div>
+      <div>
+        <div class="tw"><table class="pipe" aria-label="Pipeline timing diagram, five instructions across nine clock cycles">
+          <thead><tr><th>CYCLE</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr></thead>
+          <tbody>
+            <tr class="t"><td>I1</td><td class="s">IF</td><td class="s">ID</td><td class="s">EX</td><td class="s">MEM</td><td class="s">WB</td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>I2</td><td></td><td class="s">IF</td><td class="s">ID</td><td class="s">EX</td><td class="s">MEM</td><td class="s">WB</td><td></td><td></td><td></td></tr>
+            <tr><td>I3</td><td></td><td></td><td class="s">IF</td><td class="s">ID</td><td class="s">EX</td><td class="s">MEM</td><td class="s">WB</td><td></td><td></td></tr>
+            <tr><td>I4</td><td></td><td></td><td></td><td class="s">IF</td><td class="s">ID</td><td class="s">EX</td><td class="s">MEM</td><td class="s">WB</td><td></td></tr>
+            <tr><td>I5</td><td></td><td></td><td></td><td></td><td class="s">IF</td><td class="s">ID</td><td class="s">EX</td><td class="s">MEM</td><td class="s">WB</td></tr>
+          </tbody></table></div>
+        <p class="cap" style="margin-top:10px">Fig. 02 / Once the pipe fills, one instruction retires every cycle</p>
+      </div>
+      <div class="hz">
+        <div><b>RAW hazards</b>Fixed with MEM/WB forwarding.</div>
+        <div><b>Load-use</b>Stalls the pipeline one cycle.</div>
+        <div><b>Taken branches</b>Flushes the wrong instructions.</div>
+      </div>
+      <ul><li>I made up my own instruction set and machine code format. It handles ALU, load/store and branch instructions.</li><li>Timing analysis estimated about a 3.3 GHz clock, roughly 2.6x faster than a single-cycle design.</li></ul>
+    </div>
+  </details>
+
+  <details class="proj">
+    <summary><span class="n">02</span><h3>Isolated DC motor controller</h3><p class="d">A motor controller on an Arduino-style board with a six-state state machine. The motor has its own ground, separated from the microcontroller with optocouplers.</p><span class="pm" aria-hidden="true"></span></summary>
+    <div class="body">
+      <div class="chips"><span>C / Arduino</span><span>ATmega328P</span><span>TB6612FNG</span><span>PC817 optocouplers</span><span>INT0 / INT1 / PCINT</span></div>
+      <ul><li>SparkFun RedBoard (ATmega328P) with a TB6612FNG motor driver and three PC817 optocouplers between the motor side and the MCU.</li><li>The six states are on/off, direction and braking.</li><li>Buttons run on hardware interrupts (INT0, INT1 and pin-change) with 20 ms debounce.</li></ul>
+    </div>
+  </details>
+
+  <details class="proj">
+    <summary><span class="n">03</span><h3>Privacy-aware consent systems</h3><p class="d">My first-author paper at IEEE CCWC 2026 in Las Vegas, about consent systems that make privacy easier for regular people to deal with.</p><span class="pm" aria-hidden="true"></span></summary>
+    <div class="body">
+      <div class="chips"><span>Security, Trust and Privacy track</span><span>LLM-assisted analysis</span><span>Python</span><span>Peer reviewed</span></div>
+      <ul><li>I worked on the system design, the literature review and a lot of the writing.</li><li>The system reads privacy policies and terms of service in real time with help from an LLM.</li><li>Co-authored with S. Fraser, E. Fathalla and M. Azab. Presented January 5 to 7, 2026.</li></ul>
+    </div>
+  </details>
+
+  <details class="proj">
+    <summary><span class="n">04</span><h3>IoT and Cyber Action Team</h3><p class="d">I was Cyber Captain on the DOD SMC Cyber Institute's IoT and Cyber Action Team. We looked for vulnerabilities in embedded and networked devices.</p><span class="pm" aria-hidden="true"></span></summary>
+    <div class="body">
+      <div class="chips"><span>Reverse engineering</span><span>Web exploitation</span><span>Cryptography</span><span>CTF</span></div>
+      <ul><li>September 2025 to February 2026. We looked at attack surfaces that matter in DOD environments.</li><li>Competed in CTFs covering reverse engineering, web exploitation and cryptography.</li></ul>
+    </div>
+  </details>
+</div></section>
+
+<style>
+.repos{border-top:1px solid var(--ink)}
+.repo{display:grid;grid-template-columns:200px minmax(0,1.1fr) minmax(0,1fr) 120px;gap:24px;padding:24px 0;border-bottom:1px solid var(--line);text-decoration:none;align-items:start;transition:padding-left .2s,background .2s}
+.repo:hover{padding-left:14px;background:var(--bg2)}
+.repo:hover .rn{color:var(--red)}
+.repo .lang{font:500 12px/1.6 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.repo .lang i{display:inline-block;width:9px;height:9px;background:var(--red);margin-right:8px}
+.repo .rn{font:800 clamp(20px,2.1vw,28px)/1 var(--display);text-transform:uppercase;overflow-wrap:anywhere;transition:color .15s}
+.repo .rd{color:#b6b1a7;font-size:16px}
+.repo .rs{justify-self:end;font:500 12px var(--mono);color:var(--mute);letter-spacing:.06em;text-align:right;line-height:1.7}
+.gh-note{margin-top:20px;font:400 12px/1.6 var(--mono);color:var(--mute);letter-spacing:.06em;text-transform:uppercase}
+.gh-note a{color:var(--ink);border-bottom:1px solid var(--red);text-decoration:none}
+@media(max-width:860px){.repo{grid-template-columns:minmax(0,1fr);gap:8px}.repo .rs{justify-self:start;text-align:left}}
+</style>
+<section class="sec" id="code"><div class="wrap">
+  <div class="sechead"><span class="lab"><b>03</b> / More projects</span><h2>Other things I've built.</h2></div>
+  <div class="repos" id="repos">
+    <a class="repo" href="https://github.com/owena123/ironman-training" rel="noopener"><span class="lang"><i></i>HTML / CSS / JS</span><span class="rn">Training Plan Dashboards</span><span class="rd">Interactive dashboards for a 51-week Ironman 70.3 plan and a road cycling + gym plan, with phasing and scheduling.</span><span class="rs">View repo</span></a>
+    <a class="repo" href="https://github.com/owena123/terms-guard" rel="noopener"><span class="lang"><i></i>Java / LLMs</span><span class="rn">Privacy Policy Analyzer</span><span class="rd">Real-time, LLM-supported system that reads privacy policies and Terms of Service and explains what you're agreeing to. Backed by my IEEE CCWC 2026 paper.</span><span class="rs">View repo</span></a>
+    <a class="repo" href="https://github.com/owena123/policychat" rel="noopener"><span class="lang"><i></i>Python</span><span class="rn">Privacy Analyzer: Python Code</span><span class="rd">The Python side of the privacy policy analyzer. The main repo above has the Java.</span><span class="rs">View repo</span></a>
+  </div>
+  <p class="gh-note">All of it / <a href="https://github.com/owena123" rel="noopener">github.com/owena123</a></p>
+</div></section>
+
+<style>
+.tbl{border-top:1px solid var(--ink)}
+.row{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;padding:22px 0;border-bottom:1px solid var(--line)}
+.row h3{font:500 12px/1.6 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
+.row p{font:500 clamp(16px,1.4vw,19px)/1.5 var(--body);color:var(--ink)}
+.row p i{font-style:normal;color:var(--mute);padding:0 .35em}
+@media(max-width:860px){.row{grid-template-columns:minmax(0,1fr);gap:6px}}
+</style>
+<section class="sec" id="skills"><div class="wrap">
+  <div class="sechead"><span class="lab"><b>04</b> / Skills</span><h2>What I work with.</h2></div>
+  <div class="tbl">
+    <div class="row"><h3>Languages</h3><p>C / C++<i>/</i>SystemVerilog<i>/</i>Python<i>/</i>Java</p></div>
+    <div class="row"><h3>Embedded</h3><p>Microcontrollers<i>/</i>Arduino<i>/</i>Raspberry Pi<i>/</i>FPGA design<i>/</i>Digital logic<i>/</i>Electronics<i>/</i>Soldering and prototyping</p></div>
+    <div class="row"><h3>Architecture</h3><p>Pipelining<i>/</i>Hazard handling<i>/</i>ISA design<i>/</i>Timing analysis</p></div>
+    <div class="row"><h3>Simulation</h3><p>LTspice<i>/</i>PSpice<i>/</i>Multisim<i>/</i>Matlab and Simulink<i>/</i>Autodesk Fusion</p></div>
+    <div class="row"><h3>Systems</h3><p>Linux and Unix<i>/</i>Git<i>/</i>Windows<i>/</i>Bluebeam<i>/</i>Procore</p></div>
+    <div class="row"><h3>Security</h3><p>Reverse engineering<i>/</i>Web exploitation<i>/</i>Cryptography</p></div>
+    <div class="row"><h3>Lab</h3><p>Oscilloscopes<i>/</i>Multimeters<i>/</i>Function generators</p></div>
+  </div>
+</div></section>
+
+<style>
+.log .row{grid-template-columns:200px minmax(0,1fr) minmax(0,1.2fr);align-items:start}
+.log .when{font:500 12px/1.6 var(--mono);letter-spacing:.08em;color:var(--mute);text-transform:uppercase}
+.log h3{font:800 clamp(22px,2vw,28px)/1 var(--display);text-transform:uppercase;letter-spacing:0;color:var(--ink)}
+.log .org{font:400 12px var(--mono);color:var(--red);letter-spacing:.06em;text-transform:uppercase;margin-top:8px}
+.log ul{margin:0;padding-left:18px;color:#b6b1a7;display:grid;gap:6px;font-size:16px}
+@media(max-width:860px){.log .row{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec" id="experience"><div class="wrap">
+  <div class="sechead"><span class="lab"><b>05</b> / Experience log</span><h2>Where I've worked.</h2></div>
+  <div class="tbl log">
+    <div class="row"><div class="when">Jun to Sep 2026</div><div><h3>Summer intern</h3><div class="org">Shirley Contracting Co. / Richmond, VA</div></div><ul><li>Inspected and documented electrical work, including fiber optic line, along a 20-mile stretch of the I-64 widening project.</li><li>Kept inspection records and plan sheets organized in Bluebeam and Procore.</li></ul></div>
+    <div class="row"><div class="when">Sep 2025 to Feb 2026</div><div><h3>Cyber Captain</h3><div class="org">DOD SMC Cyber Institute / Lexington, VA</div></div><ul><li>Researched vulnerabilities in embedded and networked devices.</li><li>Did CTFs: reverse engineering, web exploitation and crypto.</li></ul></div>
+    <div class="row"><div class="when">Aug 2025 to Jan 2026</div><div><h3>Baja SAE Design Team</h3><div class="org">Virginia Military Institute</div></div><ul><li>Worked on electrical and chassis design in CAD and helped make sure it met SAE safety and performance rules.</li><li>Welded and wired parts of the off-road car.</li></ul></div>
+    <div class="row"><div class="when">Feb 2026 to present</div><div><h3>Director of Emerging Leaders</h3><div class="org">AFCEA Rockbridge Shenandoah Chapter</div></div><ul><li>I'm on the board. I plan events and networking for members under 40 in the defense and tech industry.</li></ul></div>
+  </div>
+</div></section>
+
+<style>
+.contact{padding:72px 0 44px;background:var(--red);color:#fff}
+.contact .lab{color:#ffd9d4}.contact .lab b{color:#fff}
+.contact h2{font-weight:900;font-size:clamp(34px,4.6vw,64px);max-width:14ch;margin:16px 0 20px}
+.contact p{max-width:52ch;color:#fff;font-size:16px}
+.mailbig{display:inline-block;margin-top:32px;font:800 clamp(20px,2.4vw,32px)/1 var(--display);letter-spacing:.005em;text-decoration:none;border-bottom:3px solid #fff;padding-bottom:6px;word-break:break-all}
+.mailbig:hover{background:#fff;color:var(--red)}
+.clinks{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.clinks a{font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;color:#fff;border:1px solid #fff;padding:13px 18px}
+.clinks a:hover{background:#fff;color:var(--red)}
+footer{background:var(--bg);padding:22px 0 34px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+<section class="contact" id="connect"><div class="wrap">
+  <span class="lab"><b>06</b> / Contact</span>
+  <h2>Let's talk.</h2>
+  <p>I'm looking for internships in embedded, FPGA or security. Email is the easiest way to reach me.</p>
+  <a class="mailbig" href="mailto:andrewsot28@vmi.edu">andrewsot28@vmi.edu</a>
+  <div class="clinks"><a href="https://www.linkedin.com/in/owena12/" rel="noopener">LinkedIn</a><a href="https://github.com/owena123" rel="noopener">GitHub</a></div>
+</div></section>
+<footer><div class="wrap"><span class="lab">© 2026 Owen Andrews</span><span class="lab">VMI / Electrical &amp; Computer Engineering / Class of 2028</span></div></footer>
+
+<script>
+/* Background: PCB traces with signal pulses. */
+(function(){
+  var cv=document.getElementById('bg');if(!cv)return;var ctx=cv.getContext('2d');
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var G=44,W,H,P,dpr,traces=[],pulses=[],mx=-999,my=-999,lastSpawn=0,running=true,last=0;
+  function rnd(a,b){return a+Math.random()*(b-a)}
+  function build(){
+    dpr=Math.min(window.devicePixelRatio||1,1.5);W=innerWidth;H=innerHeight;P=Math.round(H*1.6/G)*G;
+    cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+    traces=[];var cols=Math.floor(W/G),rows=P/G,n=Math.round(W*P/30000),dirs=[[1,0],[-1,0],[0,1],[0,-1]];
+    for(var t=0;t<n;t++){
+      var x=Math.floor(rnd(0,cols+1))*G,y=Math.floor(rnd(0,rows))*G,pts=[[x,y]],d=dirs[Math.floor(Math.random()*4)];
+      var segs=Math.floor(rnd(3,7));
+      for(var s=0;s<segs;s++){
+        var len=Math.floor(rnd(2,8)),nx=x+d[0]*len*G,ny=y+d[1]*len*G;
+        if(nx<0||nx>W+G||ny<0||ny>P)break;
+        x=nx;y=ny;pts.push([x,y]);
+        if(Math.random()<.45){var k=Math.floor(rnd(1,3)),dx=d[0]?d[0]:(Math.random()<.5?1:-1),dy=d[1]?d[1]:(Math.random()<.5?1:-1);nx=x+dx*k*G;ny=y+dy*k*G;if(nx<0||nx>W+G||ny<0||ny>P)break;x=nx;y=ny;pts.push([x,y]);d=d[0]?[0,dy]:[dx,0]}
+        else d=d[0]?[0,Math.random()<.5?1:-1]:[Math.random()<.5?1:-1,0];
+      }
+      if(pts.length<3)continue;
+      var cum=[0];for(var i=1;i<pts.length;i++)cum.push(cum[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));
+      traces.push({pts:pts,cum:cum,len:cum[cum.length-1]});
+    }
+    pulses=[];var count=reduce?0:Math.min(22,Math.round(traces.length/3));for(var q=0;q<count;q++)spawn(null,Math.random());
+  }
+  function spawn(tr,startFrac){tr=tr||traces[Math.floor(Math.random()*traces.length)];if(!tr)return;pulses.push({t:tr,d:-(startFrac||0)*tr.len*0.6,v:rnd(90,210),dir:Math.random()<.5?1:-1,tail:rnd(70,140)})}
+  function at(tr,s){var c=tr.cum,i=1;if(s<=0)return tr.pts[0];if(s>=tr.len)return tr.pts[tr.pts.length-1];while(c[i]<s)i++;var f=(s-c[i-1])/(c[i]-c[i-1]),a=tr.pts[i-1],b=tr.pts[i];return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]}
+  function draw(oy){
+    ctx.save();ctx.translate(0,oy);
+    ctx.lineWidth=1;ctx.strokeStyle='rgba(236,232,223,.1)';ctx.beginPath();
+    traces.forEach(function(t){t.pts.forEach(function(p,i){i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])})});ctx.stroke();
+    ctx.strokeStyle='rgba(236,232,223,.16)';
+    traces.forEach(function(t){[t.pts[0],t.pts[t.pts.length-1]].forEach(function(p,k){
+      var dm=Math.hypot(p[0]-mx,p[1]+oy-my),near=Math.max(0,1-dm/150);
+      ctx.beginPath();ctx.arc(p[0],p[1],3.5,0,6.283);
+      if(near>0){ctx.fillStyle='rgba(229,57,42,'+(near*.9)+')';ctx.fill();ctx.strokeStyle='rgba(229,57,42,'+(.3+near*.7)+')'}else ctx.strokeStyle='rgba(236,232,223,.16)';
+      ctx.stroke();
+    })});
+    ctx.lineCap='round';ctx.lineWidth=1.8;
+    pulses.forEach(function(p){
+      if(p.d<0)return;var N=14,prev=null;
+      for(var k=0;k<=N;k++){
+        var s=p.d-k*p.tail/N;if(s<0||s>p.t.len){prev=null;continue}
+        var q=at(p.t,p.dir>0?s:p.t.len-s);
+        if(prev){ctx.strokeStyle='rgba(229,57,42,'+((1-k/N)*.85)+')';ctx.beginPath();ctx.moveTo(prev[0],prev[1]);ctx.lineTo(q[0],q[1]);ctx.stroke()}
+        prev=q;
+      }
+      if(p.d<=p.t.len){var h=at(p.t,p.dir>0?p.d:p.t.len-p.d);ctx.fillStyle='rgba(255,140,120,.95)';ctx.beginPath();ctx.arc(h[0],h[1],2.4,0,6.283);ctx.fill()}
+    });
+    ctx.restore();
+  }
+  function frame(ts){
+    if(!running)return;requestAnimationFrame(frame);
+    var dt=Math.min(.05,(ts-last)/1000);last=ts;
+    pulses.forEach(function(p,i){p.d+=p.v*dt;if(p.d>p.t.len+p.tail){pulses.splice(i,1);spawn()}});
+    render();
+  }
+  function render(){
+    ctx.clearRect(0,0,W,H);
+    var oy=-((scrollY*.14)%P);draw(oy);draw(oy+P);
+  }
+  addEventListener('pointermove',function(e){
+    mx=e.clientX;my=e.clientY;var now=performance.now();
+    if(reduce||now-lastSpawn<350)return;lastSpawn=now;
+    var oy=-((scrollY*.14)%P),best=null,bd=130;
+    traces.forEach(function(t){[0,1].forEach(function(k){var p=k?t.pts[t.pts.length-1]:t.pts[0];[oy,oy+P].forEach(function(o){var d=Math.hypot(p[0]-mx,p[1]+o-my);if(d<bd){bd=d;best=[t,k?-1:1]}})})});
+    if(best&&pulses.length<40)pulses.push({t:best[0],d:0,v:rnd(220,320),dir:best[1],tail:rnd(110,170)});
+  },{passive:true});
+  addEventListener('pointerleave',function(){mx=my=-999});
+  var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){build();render()},150)});
+  document.addEventListener('visibilitychange',function(){if(document.hidden)running=false;else if(!reduce&&!running){running=true;last=performance.now();requestAnimationFrame(frame)}});
+  build();render();
+  if(reduce){addEventListener('scroll',render,{passive:true})}else{requestAnimationFrame(function(t){last=t;requestAnimationFrame(frame)})}
+})();
+</script>
+</body>
+</html>
